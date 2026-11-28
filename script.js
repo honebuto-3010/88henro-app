@@ -301,6 +301,32 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             return;
         }
+        // =========================================
+// 最優先：Open Google Map ボタンを確実に起動（URL破壊防止版）
+// =========================================
+document.addEventListener("click", function(e) {
+    const mapBtn = e.target.closest(".map-button");
+    if (!mapBtn) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const href = mapBtn.getAttribute("href") || "";
+    const qIndex = href.indexOf("?q=");
+    const rawQuery = qIndex !== -1 ? href.slice(qIndex + 3) : "";
+    const cleanQuery = decodeURIComponent(rawQuery).replace(/\u3000/g, " ").trim();
+
+    const protocol = "https:";
+    const slashes = "//";
+    const host = "www" + "." + "google" + "." + "com";
+    const path = "/maps/search/?api=1&query=";
+
+    const targetUrl = cleanQuery
+        ? protocol + slashes + host + path + encodeURIComponent(cleanQuery)
+        : href;
+
+    window.location.href = targetUrl;
+}, true);
 
     });
 
