@@ -1,0 +1,297 @@
+@charset "utf-8";
+
+/* =========================================
+   参拝マナー画面（タイトル画面・完全統一青ガラス仕様）
+   ========================================= */
+.manner-wrapper {
+    width: 100%;
+    max-width: 600px; /* タイトル画面と最大幅を統一 */
+    margin: 0 auto;
+    padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+}
+
+/* 1. 上部タイトルヘッダー（タイトル画面のカード質感と統一） */
+.mag-header {
+    padding: 20px 16px;
+    margin-bottom: 14px;
+    background: rgba(12, 26, 48, 0.72);
+    border: 1px solid rgba(135, 206, 250, 0.45);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 
+        0 8px 24px rgba(5, 15, 35, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    text-align: center;
+}
+
+.mag-header h2 {
+    font-family: "Noto Serif JP", "Yuji Syuku", serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #f4f9ff;
+    letter-spacing: 0.08em;
+}
+
+.mag-header .label-en {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #7dd3fc;
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+}
+
+/* 2. ①〜⑤ タブバー（タイトル画面の下部ナビと同じ一体型5均等バー） */
+.manner-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    margin-bottom: 16px;
+    background: rgba(12, 26, 48, 0.78);
+    border: 1px solid rgba(135, 206, 250, 0.4);
+    border-radius: 14px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 24px rgba(5, 15, 35, 0.42);
+    overflow: hidden;
+}
+
+.manner-tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 2px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid rgba(173, 216, 230, 0.15);
+    color: rgba(255, 255, 255, 0.72);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    min-width: 0;
+}
+
+.manner-tab-btn:last-child {
+    border-right: none;
+}
+
+.manner-tab-btn:hover {
+    background: rgba(125, 211, 252, 0.12);
+}
+
+/* 選択中のタブ（タイトル画面のホバー発光と同じ青ガラスハイライト） */
+.manner-tab-btn.active {
+    background: rgba(125, 211, 252, 0.22);
+    color: #ffffff;
+    box-shadow: inset 0 -2px 0 #7dd3fc; /* 下端にアイスブルーの光のライン */
+}
+
+.tab-num {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #7dd3fc;
+    line-height: 1.1;
+}
+
+.tab-ja {
+    font-size: clamp(0.66rem, 2.5vw, 0.78rem);
+    font-weight: 600;
+    margin-top: 3px;
+    white-space: nowrap;
+}
+
+.tab-en {
+    font-size: clamp(0.52rem, 1.9vw, 0.6rem);
+    color: #7dd3fc;
+    margin-top: 2px;
+    white-space: nowrap;
+}
+
+/* 3. コンテンツパネル（深海ブルーの青ガラスカード） */
+.manner-panel {
+    display: none;
+    background: rgba(12, 26, 48, 0.74);
+    border: 1px solid rgba(135, 206, 250, 0.42);
+    border-radius: 16px;
+    padding: 20px 16px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 
+        0 10px 28px rgba(5, 15, 35, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    animation: panelFadeIn 0.25s ease forwards;
+}
+
+.manner-panel.active {
+    display: block;
+}
+
+@keyframes panelFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-title {
+    font-family: "Noto Serif JP", "Yuji Syuku", serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #f4f9ff;
+    line-height: 1.45;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(173, 216, 230, 0.2);
+}
+
+/* STEPバッジ（タイトル画面と統一された青ガラスバッジ） */
+.step-badge {
+    display: inline-block;
+    font-family: "Inter", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #7dd3fc;
+    background: rgba(125, 211, 252, 0.14);
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    vertical-align: middle;
+    letter-spacing: 0.04em;
+}
+
+.panel-title .label-en {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #7dd3fc;
+    margin-top: 5px;
+}
+
+/* 4. 個別の作法・NGカード（白文字＋アイスブルーで統一） */
+.manner-card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(173, 216, 230, 0.18);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.manner-card-item:last-of-type {
+    margin-bottom: 0;
+}
+
+.item-icon {
+    font-size: 1.1rem;
+    line-height: 1.35;
+    flex-shrink: 0;
+}
+
+.item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-body strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #7dd3fc; /* すべてアイスブルーに統一して深海の静けさを保つ */
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+.item-body p {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.item-body .label-en {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-size: 0.76rem;
+    line-height: 1.48;
+    color: rgba(147, 197, 253, 0.88);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(173, 216, 230, 0.18);
+}
+
+/* 5. 次へボタン */
+.manner-next-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px 12px;
+    background: rgba(125, 211, 252, 0.12);
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    border-radius: 12px;
+    color: #f4f9ff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.manner-next-btn:hover {
+    background: rgba(125, 211, 252, 0.22);
+    border-color: #7dd3fc;
+}
+
+.manner-next-btn:active {
+    transform: scale(0.98);
+}
+
+/* 6. ホームへ戻るボタン（タイトル画面のボタンと完全統一） */
+.manner-wrapper .btn-back-home {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px 16px;
+    background: rgba(12, 26, 48, 0.78);
+    border: 1px solid rgba(135, 206, 250, 0.45);
+    border-radius: 14px;
+    color: #f4f9ff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: center;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 
+        0 8px 24px rgba(5, 15, 35, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.manner-wrapper .btn-back-home:hover {
+    background: rgba(22, 48, 86, 0.88);
+    border-color: #7dd3fc;
+}
+
+.manner-wrapper .btn-back-home:active {
+    transform: scale(0.97);
+}
+
+.manner-wrapper .btn-back-home .label-en {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #7dd3fc;
+}
