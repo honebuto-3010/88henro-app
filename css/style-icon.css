@@ -177,3 +177,16 @@
     color: var(--accent-color);
     letter-spacing: 0.03em;
 }
+/* 一覧ページの「ホームに戻る」ボタンをスリム化して中央配置（詳細ページCSSの上書き防止） */
+#screen-list .btn-back-home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 210px;
+    max-width: 280px;
+    margin: 24px auto calc(28px + env(safe-area-inset-bottom));
+    padding: 11px 32px;
+    border-radius: 50px;
+}
