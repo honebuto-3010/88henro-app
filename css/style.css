@@ -475,3 +475,25 @@ body.home-page {
     background: rgba(125, 211, 252, 0.28);
     transform: scale(0.97);
 }
+
+/* =========================================
+   タイトル画面：鑑賞モード（UIフェード切り替え）
+   ========================================= */
+.home-header,
+.bottom-nav {
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 鑑賞モードONのとき：上下のUIを静かに隠す */
+body.zen-mode .home-header {
+    opacity: 0;
+    transform: translateY(-14px);
+    pointer-events: none;
+}
+
+body.zen-mode .bottom-nav {
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+}
