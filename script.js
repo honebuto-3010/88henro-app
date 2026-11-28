@@ -332,3 +332,16 @@ document.addEventListener("click", function(e) {
 
 
 });
+
+// =========================================
+// タイトル画面：空をタップでUIを出し入れ（鑑賞モード）
+// =========================================
+document.addEventListener("click", function(e) {
+    const homeScreen = document.getElementById("screen-home");
+    if (!homeScreen || homeScreen.style.display === "none") return;
+
+    // ボタン・ナビ・モーダルの上をタップしたときは反応させない
+    if (e.target.closest(".map-open-btn, .bottom-nav, .fullscreen-map")) return;
+
+    document.body.classList.toggle("zen-mode");
+});
