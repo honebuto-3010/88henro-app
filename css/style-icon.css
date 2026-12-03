@@ -1,0 +1,179 @@
+@charset "utf-8";
+
+
+/* =========================================
+   札所一覧画面（青ガラス・深海グラデーション完成版）
+   ========================================= */
+.temple-grid-wrapper {
+    width: 100%;
+    max-width: 600px; /* タイトル画面と最大幅を統一 */
+    margin: 0 auto;
+    padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+}
+
+/* 2列グリッド */
+.temple-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+/* カード全体：深い藍色のすりガラス＋水面光のエッジ */
+.temple-wrapper {
+    background: var(--glass-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 14px;
+    padding: 16px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    /* 外側の深い影 ＋ 上辺にガラスの厚みを示す光の線 */
+    box-shadow: 
+        0 8px 20px rgba(4, 12, 28, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* ホバー・タップ時の反応 */
+.temple-wrapper:hover {
+    background: var(--glass-hover);
+    border-color: var(--accent-color);
+    box-shadow: 
+        0 10px 24px var(--accent-color),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.temple-wrapper:active {
+    transform: scale(0.97);
+    background: rgba(25, 55, 95, 0.92);
+    border-color: #7dd3fc;
+}
+
+/* 上部：縦書きの御朱印エリア */
+.temple-icon {
+    width: 100%;
+    min-height: 96px; /* 文字数（2文字〜4文字）が違ってもカード高さを綺麗に揃える */
+    padding: 4px 0 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid rgba(173, 216, 230, 0.18);
+}
+
+/* 御朱印ラベル（縦書き配置） */
+.goshuin-label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 2px 8px;
+}
+
+/* 左側：お寺の名前（白文字でくっきり） */
+.goshuin-left {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: "Noto Serif JP", "Yuji Syuku", serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #f4f9ff;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+}
+
+/* 右側：〇番札所（5文字でもバランスよく収まるサイズに微調整） */
+.goshuin-right {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--accent-color);
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+}
+
+/* 下部：英語表記エリア */
+.temple-en {
+    width: 100%;
+    padding-top: 10px;
+    text-align: center;
+}
+
+.temple-en-name {
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.3;
+}
+
+.temple-en-number {
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    color: var(--accent-color);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+}
+
+/* =========================================
+   下部：ホームに戻るボタン（左右ライン統一版）
+   ========================================= */
+.btn-back-home {
+    display: block;
+    width: calc(100% - 32px); /* 左右に16pxずつ余白を作り、上のカードと幅を揃える */
+    max-width: 568px;
+    margin: 24px auto calc(24px + env(safe-area-inset-bottom)); /* 下にもしっかり余白を確保 */
+    padding: 13px 16px;
+
+    background: var(--glass-bg);
+    border: 1px solid var(--accent-color);
+    border-radius: 14px;
+    color: #f4f9ff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: center;
+    cursor: pointer;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 
+        0 8px 24px rgba(4, 12, 28, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+    transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.btn-back-home:hover {
+    background: var(--glass-hover);
+    border-color: var(--accent-color);
+}
+
+.btn-back-home:active {
+    transform: scale(0.97);
+}
+
+.btn-back-home .label-en {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--accent-color);
+    letter-spacing: 0.03em;
+}

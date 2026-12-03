@@ -1,0 +1,307 @@
+@charset "utf-8";
+
+/* =========================================
+   札所詳細カード（4県ガラスカラー自動連動・完成版）
+   ========================================= */
+.temple-card {
+    width: calc(100% - 32px); /* 一覧・マナー画面と左右の余白を完全統一 */
+    max-width: 568px;
+    margin: 20px auto 14px;
+    box-sizing: border-box;
+    padding: 20px 16px;
+
+    background: var(--glass-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 16px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 
+        0 10px 28px rgba(4, 12, 28, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    position: relative;
+}
+
+/* 上部ヘッダー行（左：札所番号バッジ ／ 右：天気ウィジェット枠） */
+.temple-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* 札所番号バッジ（各県のテーマカラーで発光） */
+.temple-number {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--accent-border);
+    padding: 4px 12px;
+    border-radius: 8px;
+    letter-spacing: 0.08em;
+    margin: 0 0 10px 0;
+}
+
+/* 天気バッジ（あとでJSで自動挿入したときに綺麗に収まるデザイン） */
+.temple-weather-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #f4f9ff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--accent-border);
+    padding: 4px 10px;
+    border-radius: 20px;
+    float: right;
+}
+
+/* 札所名（くっきり白文字＋ふりがな） */
+.temple-title {
+    font-family: "Noto Serif JP", "Yuji Syuku", serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #f4f9ff;
+    margin: 0 0 16px 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    line-height: 1.35;
+}
+
+.temple-title rt {
+    font-size: 0.72rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.08em;
+}
+
+/* タイトル英語表記 */
+.title-en {
+    display: block;
+    text-align: left;
+    font-size: 0.86rem;
+    font-weight: 400;
+    color: var(--accent-color);
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+    font-family: "Inter", sans-serif;
+    border-left: 2px solid var(--accent-color);
+    padding-left: 10px;
+}
+
+/* =========================================
+   参拝情報グリッド（9項目でも10項目でも崩れない設計）
+   ========================================= */
+.temple-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+/* 各項目カード */
+.temple-info p {
+    margin: 0;
+    padding: 11px 11px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #ffffff;
+    font-family: "Noto Sans JP", sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    line-height: 1.45;
+}
+
+/* 項目見出し（「宗派：」など）を各県のテーマカラーで表示 */
+.temple-info p > span:first-child {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+}
+
+/* 項目の英語表記 */
+.temple-info .label-en {
+    display: block;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.16);
+    line-height: 1.35;
+}
+
+/* 3番目「開門時間」と4番目「納経時間」を各県のテーマ枠でハイライト（最重要情報） */
+.temple-info p:nth-child(3),
+.temple-info p:nth-child(4) {
+    border-color: var(--accent-border);
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* 後ろから2番目「住所」と最後「地図」は、全9個でも10個でも必ず横幅いっぱいにする！ */
+.temple-info p:nth-last-child(2),
+.temple-info p:last-child {
+    grid-column: 1 / -1;
+}
+
+/* 地図ボックスは枠線を消してボタンを主役に */
+.temple-info p:last-child {
+    background: transparent;
+    border: none;
+    padding: 4px 0 0 0;
+}
+
+.temple-info p:last-child > span:first-child {
+    display: none;
+}
+
+/* =========================================
+   Open Google Map ボタン（各県ガラス背景に映える主役ボタン）
+   ========================================= */
+.map-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 14px 16px;
+
+    /* ガラスの上に浮き上がる明るいクリアガラス＋各県テーマ枠発光 */
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1.5px solid var(--accent-color);
+    border-radius: 12px;
+
+    text-align: center;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    box-shadow: 
+        0 6px 20px var(--accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    box-sizing: border-box;
+    transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.map-button::before {
+    content: "📍";
+    margin-right: 8px;
+    font-size: 1.05rem;
+}
+
+.map-button:hover {
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: 
+        0 8px 24px var(--accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transform: translateY(-1px);
+}
+
+.map-button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   下部ナビゲーション（前後札所・ホーム・一覧に戻る）
+   ========================================= */
+.back-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: calc(100% - 32px); /* 上の .temple-card と左右の端を完全統一 */
+    max-width: 568px;
+    margin: 12px auto 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.back-buttons:last-of-type {
+    margin-bottom: calc(32px + env(safe-area-inset-bottom));
+}
+
+/* 4県ガラス統一ボタン */
+.back-buttons button,
+.back-buttons .glass-btn,
+.btn-back-home,
+.btn-back-list,
+.btn-prev-temple,
+.btn-next-temple {
+    width: 100%;
+    min-width: 0;
+    min-height: 56px;
+    margin: 0;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--glass-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 14px;
+    color: #f4f9ff;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 
+        0 6px 20px rgba(4, 12, 28, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-sizing: border-box;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.back-buttons button:hover,
+.back-buttons .glass-btn:hover,
+.btn-back-home:hover,
+.btn-back-list:hover,
+.btn-prev-temple:hover,
+.btn-next-temple:hover {
+    background: var(--glass-hover);
+    border-color: var(--accent-color);
+    transform: translateY(-1px);
+}
+
+.back-buttons button:active,
+.btn-back-home:active,
+.btn-back-list:active {
+    transform: scale(0.97);
+}
+
+/* 英語ラベル（各県テーマカラーで統一） */
+.back-buttons .label-en,
+.btn-back-home .label-en,
+.btn-back-list .label-en,
+.btn-prev-temple .label-en,
+.btn-next-temple .label-en {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--accent-color);
+    font-family: "Inter", sans-serif;
+    text-align: center;
+}
