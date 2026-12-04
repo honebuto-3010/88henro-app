@@ -132,12 +132,22 @@
 /* =========================================
    下部：ホームに戻るボタン（左右ライン統一版）
    ========================================= */
+.home-btn-wrapper {
+    width: 100%;
+    max-width: 600px; /* 上の .temple-grid-wrapper と完全に一致させる */
+    margin: 0 auto;
+    padding: 0 16px calc(24px + env(safe-area-inset-bottom)); /* 左右16pxの余白を親で確保 */
+    box-sizing: border-box;
+}
+
 .btn-back-home {
-    display: block;
-    width: calc(100% - 32px); /* 左右に16pxずつ余白を作り、上のカードと幅を揃える */
-    max-width: 568px;
-    margin: 24px auto calc(24px + env(safe-area-inset-bottom)); /* 下にもしっかり余白を確保 */
+    display: flex; /* iOS Safariでの幅崩れを防ぐため flex に変更 */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%; /* 親（home-btn-wrapper）の内側いっぱいに広げる */
     padding: 13px 16px;
+    box-sizing: border-box; /* 枠線や余白を含めて100%に収める */
 
     background: var(--glass-bg);
     border: 1px solid var(--accent-color);
@@ -158,6 +168,8 @@
     transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+    -webkit-appearance: none; /* iOS特有のボタン装飾をリセット */
+    appearance: none;
 }
 
 .btn-back-home:hover {
@@ -177,3 +189,4 @@
     color: var(--accent-color);
     letter-spacing: 0.03em;
 }
+
