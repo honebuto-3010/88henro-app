@@ -15,6 +15,11 @@ a {
     text-decoration: none;
     cursor: pointer;
 }
+html,
+body {
+    overflow-x: hidden;
+   background-color: #4a4a4a;
+}
 /* =========================================
    札所一覧画面（青ガラス・深海グラデーション完成版）
    ========================================= */
