@@ -1,4 +1,4 @@
-const CACHE_NAME = "junrei-v13";
+const CACHE_NAME = "junrei-v14";
 
 // 4県のアイコン一覧ページ
 const ICON_PAGES = [
