@@ -70,7 +70,7 @@ a {
 html,
 body {
     overflow-x: hidden;
-   background-color: --bg-gradient: linear-gradient(180deg, #9ec5eb 0%, #3b76b8 48%, #132d52 100%);
+    background: linear-gradient(180deg, #9ec5eb 0%, #3b76b8 48%, #132d52 100%);
 }
 
 /* =========================================
