@@ -167,8 +167,12 @@ function loadScreen(targetId, file) {
             const target = document.getElementById(targetId);
             if (!target) return;
 
-            target.innerHTML = html;
+            // ↓ 読み込んだHTML内の不要な <link rel="stylesheet"...> を自動除去して404を防ぐ
+            const cleanHtml = html.replace(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi, "");
+            target.innerHTML = cleanHtml;
+
             document.body.dataset.currentFile = file;
+            // （以下、元のコードのまま）
 
             // 読み込むファイルに合わせて県テーマカラーを自動適用
             setThemeByFile(file);
