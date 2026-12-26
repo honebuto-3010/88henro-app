@@ -7,7 +7,7 @@
     box-sizing: border-box;
 }
 ul,
-ol {
+li {
     list-style: none;
 }
 a {
@@ -70,7 +70,6 @@ a {
 html,
 body {
     overflow-x: hidden;
-    background: linear-gradient(180deg, #9ec5eb 0%, #3b76b8 48%, #132d52 100%);
 }
 
 /* =========================================
@@ -89,73 +88,15 @@ body.home-page {
     font-family: "Noto Sans JP", "Inter", sans-serif;
     overflow-x: hidden;
 }
-
-/* 画面全体を縦に3分割（上部・中央・下部）して1画面に収める */
+/* 画面全体を縦に構成して1画面に収める */
 .home-container {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     min-height: 100dvh;
-    max-width: 600px; /* PCで見たときも広がりすぎず美しい幅に */
+    max-width: 600px;
     margin: 0 auto;
-    padding: 20px 18px 18px;
-}
-
-/* -----------------------------------------
-   1. 上部ヘッダー（左上：ロゴ / 右上：地図ボタン）
-   ----------------------------------------- */
-.home-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    width: 100%;
-}
-
-/* 左上ロゴ（青ガラスの丸い紋章） */
-.brand-logo {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: rgba(12, 26, 48, 0.72);
-    border: 1px solid rgba(135, 206, 250, 0.45);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 4px 14px rgba(5, 15, 35, 0.35);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: "Noto Serif JP", "Yuji Syuku", serif;
-    font-size: 0.72rem;
-    font-weight: bold;
-    line-height: 1.05;
-    color: #f4f9ff;
-    user-select: none;
-}
-
-/* 右上：巡礼地図を開くボタン（青ガラス仕様） */
-.map-open-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    background: rgba(12, 26, 48, 0.72);
-    border: 1px solid rgba(125, 211, 252, 0.55);
-    border-radius: 12px;
-    color: #ffffff;
-    cursor: pointer;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 6px 18px rgba(5, 15, 35, 0.35);
-    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.map-open-btn:hover,
-.map-open-btn:active {
-    background: rgba(22, 48, 86, 0.88);
-    border-color: #7dd3fc;
-    transform: translateY(-2px);
+    padding: calc(20px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
 }
 
 .map-icon {
@@ -395,13 +336,12 @@ body.home-page {
     color: rgba(240, 248, 255, 0.85);
     padding-top: 6px;
 }
-
 /* -----------------------------------------
-   3. 最下部：各県・参拝マナーのナビゲーション
+   3. 最下部：巡礼地図・各県・参拝マナーの6分割ナビゲーション
    ----------------------------------------- */
 .bottom-nav {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     width: 100%;
     background: rgba(12, 26, 48, 0.78);
     border: 1px solid rgba(135, 206, 250, 0.4);
@@ -410,6 +350,8 @@ body.home-page {
     -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 8px 24px rgba(5, 15, 35, 0.45);
     overflow: hidden;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-item {
@@ -417,45 +359,48 @@ body.home-page {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 12px 2px;
+    padding: 12px 1px;
     text-align: center;
     cursor: pointer;
     border-right: 1px solid rgba(173, 216, 230, 0.15);
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, transform 0.15s ease;
     min-width: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
 }
-
 .nav-item:last-child {
     border-right: none;
 }
 
-.nav-item:hover,
-.nav-item:active {
+.nav-item:hover {
     background: rgba(125, 211, 252, 0.18);
 }
 
+.nav-item:active {
+    background: rgba(125, 211, 252, 0.28);
+    transform: scale(0.97);
+}
+
 .nav-ja {
-    font-size: clamp(0.68rem, 2.8vw, 0.82rem);
+    font-size: clamp(0.62rem, 2.5vw, 0.78rem);
     font-weight: 600;
     color: #f4f9ff;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     line-height: 1.2;
     white-space: nowrap;
 }
 
 .nav-en {
-    font-size: clamp(0.55rem, 2.1vw, 0.65rem);
+    font-size: clamp(0.5rem, 1.9vw, 0.62rem);
     color: #7dd3fc;
     margin-top: 3px;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     white-space: nowrap;
 }
 
 /* =========================================
-   タイトル画面：最終仕上げ（演出・操作感・実機対応）
+   タイトル画面：最終仕上げ（演出・鑑賞モード）
    ========================================= */
-
-/* 1. 起動時の静かなフェードイン演出 */
 @keyframes calmFadeIn {
     0% {
         opacity: 0;
@@ -469,6 +414,18 @@ body.home-page {
 
 .hero-text-box {
     animation: calmFadeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 鑑賞モードONのとき：下部ナビを静かに隠す */
+body.zen-mode .bottom-nav {
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+}
+
+/* 「巡礼地図」タブだけほんのりハイライトしたい場合 */
+.nav-map {
+    background: rgba(125, 211, 252, 0.12);
 }
 
 /* 2. iPhone等の下部ホームバーとナビが重ならないように余白を自動確保 */
@@ -514,3 +471,183 @@ body.zen-mode .bottom-nav {
     transform: translateY(14px);
     pointer-events: none;
 }
+
+/* =========================================
+   背景：静かな水の波紋アニメーション
+   ========================================= */
+.water-ripples {
+    position: fixed;
+    inset: 0;
+    pointer-events: none; /* タップ操作の邪魔をしない */
+    overflow: hidden;
+    z-index: 0;
+}
+
+.water-ripples span {
+    position: absolute;
+    /* 波紋の中心位置（縦書き文字と重なりにくい右下寄り） */
+    top: 58%;
+    left: 68%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(185, 230, 255, 0.35);
+    box-shadow: 0 0 12px rgba(125, 211, 252, 0.18),
+                inset 0 0 8px rgba(185, 230, 255, 0.12);
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+    animation: waterRipple 9s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+/* 3つの輪が時間差でゆっくり広がる */
+.water-ripples span:nth-child(2) {
+    animation-delay: 3s;
+}
+
+.water-ripples span:nth-child(3) {
+    animation-delay: 6s;
+}
+
+@keyframes waterRipple {
+    0% {
+        width: 16px;
+        height: 16px;
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.55; /* しずくが落ちた瞬間の淡い光 */
+    }
+    100% {
+        width: 340px;
+        height: 340px;
+        opacity: 0;
+    }
+}
+
+/* テキストとナビが波紋より確実に前面に来るようにする */
+.home-main,
+.bottom-nav {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   背景：静かな水の波紋アニメーション（大小5箇所配置）
+   ========================================= */
+.water-ripples {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.ripple {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+/* 5つの配置座標（縦書き文字を避けて空間を活かすバランス） */
+.pos-1 { top: 75%; left: 72%; } /* 【大】右下 */
+.pos-2 { top: 20%; left: 76%; } /* 【中】右上 */
+.pos-3 { top: 82%; left: 22%; } /* 【中】左下 */
+.pos-4 { top: 48%; left: 84%; } /* 【小】右中央 */
+.pos-5 { top: 15%; left: 26%; } /* 【小】左上 */
+
+.ripple span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+}
+
+/* --- 【大】主役の波紋（直径 300px・3重） --- */
+.ripple-lg span {
+    border: 1.5px solid rgba(186, 230, 253, 0.45);
+    box-shadow: 0 0 14px rgba(125, 211, 252, 0.28),
+                inset 0 0 10px rgba(186, 230, 253, 0.16);
+    animation: rippleLarge 8.5s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+.pos-1 span:nth-child(1) { animation-delay: 0s; }
+.pos-1 span:nth-child(2) { animation-delay: 2.8s; }
+.pos-1 span:nth-child(3) { animation-delay: 5.6s; }
+
+/* --- 【中】添えの波紋（直径 190px・2重） --- */
+.ripple-md span {
+    border: 1.2px solid rgba(220, 242, 255, 0.38);
+    box-shadow: 0 0 10px rgba(125, 211, 252, 0.22);
+    animation: rippleMedium 7.5s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+/* 右上（pos-2） */
+.pos-2 span:nth-child(1) { animation-delay: 1.5s; }
+.pos-2 span:nth-child(2) { animation-delay: 5.2s; }
+/* 左下（pos-3） */
+.pos-3 span:nth-child(1) { animation-delay: 3.6s; }
+.pos-3 span:nth-child(2) { animation-delay: 7.3s; }
+
+/* --- 【小】雫の波紋（直径 115px・2重） --- */
+.ripple-sm span {
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    box-shadow: 0 0 8px rgba(186, 230, 253, 0.2);
+    animation: rippleSmall 6.5s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+/* 右中央（pos-4） */
+.pos-4 span:nth-child(1) { animation-delay: 2.2s; }
+.pos-4 span:nth-child(2) { animation-delay: 5.4s; }
+/* 左上（pos-5） */
+.pos-5 span:nth-child(1) { animation-delay: 0.8s; }
+.pos-5 span:nth-child(2) { animation-delay: 4.0s; }
+
+/* サイズ別アニメーション定義 */
+@keyframes rippleLarge {
+    0%   { width: 18px; height: 18px; opacity: 0; }
+    15%  { opacity: 0.68; }
+    100% { width: 300px; height: 300px; opacity: 0; }
+}
+
+@keyframes rippleMedium {
+    0%   { width: 12px; height: 12px; opacity: 0; }
+    15%  { opacity: 0.56; }
+    100% { width: 190px; height: 190px; opacity: 0; }
+}
+
+@keyframes rippleSmall {
+    0%   { width: 8px; height: 8px; opacity: 0; }
+    15%  { opacity: 0.48; }
+    100% { width: 115px; height: 115px; opacity: 0; }
+}
+
+/* =========================================
+   上部エリア（明るい背景）の波紋視認性アップ微調整
+   ========================================= */
+
+/* 5. 左上の小さな波紋（pos-5）：明るい空色の中でも綺麗に見える濃さに */
+.pos-5 span {
+    border: 1.3px solid rgba(255, 255, 255, 0.58);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.35),
+                inset 0 0 6px rgba(255, 255, 255, 0.25);
+    animation-name: rippleSmallTop;
+}
+
+@keyframes rippleSmallTop {
+    0%   { width: 8px; height: 8px; opacity: 0; }
+    15%  { opacity: 0.78; } /* 元の 0.48 → 0.78 にアップ */
+    100% { width: 120px; height: 120px; opacity: 0; }
+}
+
+/* 2. 右上の中くらいの波紋（pos-2）：左上とバランスが揃うように少しだけ強調 */
+.pos-2 span {
+    border: 1.3px solid rgba(255, 255, 255, 0.50);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.28);
+    animation-name: rippleMediumTop;
+}
+
+@keyframes rippleMediumTop {
+    0%   { width: 12px; height: 12px; opacity: 0; }
+    15%  { opacity: 0.72; } /* 元の 0.56 → 0.72 にアップ */
+    100% { width: 190px; height: 190px; opacity: 0; }
+}
+
