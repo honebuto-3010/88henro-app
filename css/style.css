@@ -81,12 +81,23 @@ body {
     padding: 0;
 }
 
+/* 最上部（ステータスバー領域）とスクロール時の白抜け防止 */
+html {
+    background-color: #9ec5eb; /* トップページ最上部の空色と完全に一致させる */
+    height: 100%;
+    overflow: hidden;
+}
+
 body.home-page {
+    height: 100dvh;
     min-height: 100dvh;
+    margin: 0;
+    padding: 0;
     background: var(--bg-gradient);
+    background-attachment: fixed;
     color: #ffffff;
     font-family: "Noto Sans JP", "Inter", sans-serif;
-    overflow-x: hidden;
+    overflow: hidden; /* 不要なスクロール・バウンスによる白見えを防止 */
 }
 
 /* 画面全体を縦に構成して1画面に収める（iPad横画面ワイド対応） */
