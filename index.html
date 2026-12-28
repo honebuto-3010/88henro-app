@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- タイトル・SEO -->
+    <title>四国八十八ヶ所巡礼</title>
+    <meta name="description" content="四国八十八ヶ所を知る">
+
+    <!-- アイコン・PWA設定（他ページと完全統一） -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="icon" href="images/192-icon.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="images/180-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="theme-color" content="#4a4a4a">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Shippori+Mincho:wght@400;600&display=swap"
+        rel="stylesheet">
+
+     <!-- スタイルシート（全画面分をまとめて読み込み） -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-icon.css">
+    <link rel="stylesheet" href="css/tokushima.css">
+    <link rel="stylesheet" href="css/kochi.css">
+    <link rel="stylesheet" href="css/ehime.css">
+    <link rel="stylesheet" href="css/kagawa.css">
+    <link rel="stylesheet" href="css/manner.css">
+</head>
+
+<body class="home-page">
+    <div id="screen-home" class="home-container">
+
+        <!-- 背景の水の波紋エフェクト（大小5箇所のバランス配置） -->
+        <div class="water-ripples" aria-hidden="true">
+            <!-- 1. 【大】右下（主役） -->
+            <div class="ripple ripple-lg pos-1">
+                <span></span><span></span><span></span>
+            </div>
+            <!-- 2. 【中】右上 -->
+            <div class="ripple ripple-md pos-2">
+                <span></span><span></span>
+            </div>
+            <!-- 3. 【中】左下 -->
+            <div class="ripple ripple-md pos-3">
+                <span></span><span></span>
+            </div>
+            <!-- 4. 【小】右中央（右端寄り） -->
+            <div class="ripple ripple-sm pos-4">
+                <span></span><span></span>
+            </div>
+            <!-- 5. 【小】左上（文字の上方） -->
+            <div class="ripple ripple-sm pos-5">
+                <span></span><span></span>
+            </div>
+        </div>
+
+
+        <!-- 中央左側：縦書きメインテキストエリア（上部ヘッダーは削除） -->
+        <main class="home-main">
+            <div class="hero-text-box">
+                <h1 class="hero-title">
+                    大師とともに<br>
+                    四国を旅する<br>
+                    八十八の道
+                </h1>
+                <p class="hero-subtitle-en">SHIKOKU 88 TEMPLE PILGRIMAGE</p>
+            </div>
+        </main>
+
+               <!-- 右上：ハンバーガーメニューボタン -->
+        <button id="hamburger-btn" class="hamburger-btn" aria-label="メニューを開く">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- メニュー展開時の背景オーバーレイ -->
+        <div id="menu-overlay" class="menu-overlay"></div>
+
+        <!-- 右上から開くナビゲーションメニュー（既存のid・classをそのまま維持） -->
+        <nav id="menu-content" class="drawer-nav">
+            <a id="show-map-btn" class="nav-item nav-map" role="button" tabindex="0">
+                <span class="nav-ja">巡礼地図</span>
+                <span class="nav-en">Map</span>
+            </a>
+            <a class="nav-item nav-tokushima" role="button" tabindex="0">
+                <span class="nav-ja">徳島県</span>
+                <span class="nav-en">Tokushima</span>
+            </a>
+            <a class="nav-item nav-kochi" role="button" tabindex="0">
+                <span class="nav-ja">高知県</span>
+                <span class="nav-en">Kochi</span>
+            </a>
+            <a class="nav-item nav-ehime" role="button" tabindex="0">
+                <span class="nav-ja">愛媛県</span>
+                <span class="nav-en">Ehime</span>
+            </a>
+            <a class="nav-item nav-kagawa" role="button" tabindex="0">
+                <span class="nav-ja">香川県</span>
+                <span class="nav-en">Kagawa</span>
+            </a>
+            <a class="nav-item nav-manner" role="button" tabindex="0">
+                <span class="nav-ja">参拝マナー</span>
+                <span class="nav-en">Manners</span>
+            </a>
+        </nav>
+
+    </div>
+
+       <!-- フルスクリーン地図モーダル（iPad横画面・左右2カラム仕様） -->
+    <div class="fullscreen-map" style="display:none;">
+        <div class="map-modal-inner">
+
+            <!-- ヘッダー（タイトル＆閉じるボタン） -->
+            <div class="map-modal-header">
+                <h2 class="map-title">巡礼地図 <span class="label-en">Pilgrimage Map</span></h2>
+                <button id="close-map-btn" class="map-close-btn">
+                    ✕ 閉じる <span class="label-en">Close</span>
+                </button>
+            </div>
+
+            <!-- メイン2カラムエリア（左：地図 ／ 右：詳細解説） -->
+            <div class="map-modal-grid">
+
+                <!-- 左カラム：巡礼地図 ＋ 4つの道場ミニ凡例 -->
+                <div class="map-left-col">
+                    <div class="map-container">
+                        <img src="images/overview-map-01.png" alt="巡礼地図">
+                    </div>
+
+                    <!-- 4県テーマカラーと連動した「四道場」ガイド -->
+                    <div class="dojo-legend">
+                        <div class="dojo-item dojo-tokushima">
+                            <span class="dojo-badge">発心の道場</span>
+                            <span class="dojo-pref">徳島（1〜23番）<small>Awakening</small></span>
+                        </div>
+                        <div class="dojo-item dojo-kochi">
+                            <span class="dojo-badge">修行の道場</span>
+                            <span class="dojo-pref">高知（24〜39番）<small>Training</small></span>
+                        </div>
+                        <div class="dojo-item dojo-ehime">
+                            <span class="dojo-badge">菩提の道場</span>
+                            <span class="dojo-pref">愛媛（40〜65番）<small>Enlightenment</small></span>
+                        </div>
+                        <div class="dojo-item dojo-kagawa">
+                            <span class="dojo-badge">涅槃の道場</span>
+                            <span class="dojo-pref">香川（66〜88番）<small>Nirvana</small></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右カラム：四国遍路の詳細解説（掛け軸カード） -->
+                <div class="kakejiku">
+                    <div class="kakejiku-text">
+                        <h3 class="kakejiku-title">四国遍路の魅力と歴史</h3>
+                        <span class="kakejiku-en">History &amp; Highlights of Shikoku Pilgrimage</span>
+
+                        <div class="kakejiku-section">
+                            <h4>1. 1200年を超える回遊型巡礼路</h4>
+                            <p>
+                                弘法大師（空海）ゆかりの88ヶ所の札所を巡り、四国4県を全周する<strong>全長約1,200〜1,400km</strong>の日本を代表する巡礼路です。歩き遍路では約40〜50日かけて踏破します。
+                                <span class="kakejiku-en">A 1,200–1,400 km circular route linking 88 temples associated with Kobo Daishi (Kukai), preserving over 1,200 years of living history (approx. 40–50 days on foot).</span>
+                            </p>
+                        </div>
+
+                        <div class="kakejiku-section">
+                            <h4>2. 自分らしく歩める多様な巡り方</h4>
+                            <p>
+                                1番から順に回る<strong>「順打ち」</strong>のほか、逆から回る<strong>「逆打ち」</strong>、数回に分けて巡る<strong>「区切り打ち」</strong>、1県ずつ巡る<strong>「一国参り」</strong>など、体力や日程に合わせて自由に旅ができます。
+                                <span class="kakejiku-en">Flexible styles—including walking in order (Jun-uchi), reverse order (Gyaku-uchi), or section-by-section (Kugiri-uchi)—allow anyone to journey at their own pace.</span>
+                            </p>
+                        </div>
+
+                        <div class="kakejiku-section">
+                            <h4>3. 「同行二人」と「お接待」の心</h4>
+                            <p>
+                                一人で歩いていても常に弘法大師が寄り添う<strong>「同行二人（どうぎょうににん）」</strong>の精神と、地域の人々が飲み物やお菓子を振る舞う独自の助け合い文化<strong>「お接待」</strong>が今も息づいています。
+                                <span class="kakejiku-en">Guided by "Dogyo Ninin" (Two Traveling Together with Kobo Daishi) and "Osettai," a local hospitality tradition where residents offer refreshments and warmth to pilgrims.</span>
+                            </p>
+                        </div>
+
+                        <div class="kakejiku-section">
+                            <h4>4. 世界から注目される安全な巡礼の旅</h4>
+                            <p>
+                                国籍や宗教を問わず誰もが温かく迎え入れられ、美しい自然と歴史に触れながら安全に長距離を歩ける体験として、近年は海外からの巡礼者にも深く愛されています。
+                                <span class="kakejiku-en">Welcoming people of all nationalities and faiths, it has gained global popularity as a safe, deeply fulfilling journey through Japan's nature and culture.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-list" style="display:none;"></div>
+    <div id="screen-detail" style="display:none;"></div>
+
+    <script src="script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker
+                    .register("service-worker.js")
+                    .then(reg => console.log("Service Worker registered:", reg))
+                    .catch(err => console.log("Service Worker registration failed:", err));
+            });
+        }
+    </script>
+</body>
+
+</html>
