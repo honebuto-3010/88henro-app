@@ -16,6 +16,20 @@ a {
     cursor: pointer;
 }
 
+/* 画面の端（ステータスバーの裏）まで背景グラデーションを確実に広げる */
+html {
+    height: 100%;
+    background-color: #0b162a; /* 読み込み一瞬のチラつき防止 */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg-gradient);
+    background-attachment: fixed; /* 画面全体にグラデーションをピタッと固定 */
+}
+
 /* =========================================
    札所一覧画面（iPad横画面・スクロールなし1ページ完結版）
    ========================================= */
